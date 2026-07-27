@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Northshore Sneakers
 
-## Getting Started
+Portfolio demo for a **neighborhood sneaker boutique** in Edgewater, Chicago — built to show a believable local commerce site with drops, a shoppable catalog, and cart/pickup flow.
 
-First, run the development server:
+## Live URL
+
+https://northshore-sneakers.vercel.app
+
+## What was built
+
+- Brand-first home hero with full-bleed sneaker imagery
+- Featured drops + collection-filtered shop
+- Client-side cart (localStorage) with size/qty controls
+- Store pickup request form with success state
+- About page with hours, WhatsApp, and visit details
+- Mobile-ready layout and a cool concrete/asphalt/volt brand system
+
+## Stack
+
+- Next.js App Router
+- TypeScript
+- Tailwind CSS v4
+- Deployed on Vercel
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Image credit
 
-## Learn More
+Product and hero photographs from [Unsplash](https://unsplash.com) (sneaker / retail photography). Swap for client-owned photography in a paid engagement.
 
-To learn more about Next.js, take a look at the following resources:
+## What you’d customize for a paying client
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Real inventory feed or CMS, size matrix, and payment/pickup rules
+2. Brand photography of their wall, staff, and neighborhood storefront
+3. WhatsApp/SMS hold workflow and Google Business hours sync
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Demo note
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This is a portfolio piece for web-development clients — not a live storefront taking payments.

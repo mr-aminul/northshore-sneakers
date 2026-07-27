@@ -1,65 +1,86 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ProductCard } from "@/components/ProductCard";
+import { heroImage, shop, sneakers } from "@/lib/data";
 
-export default function Home() {
+export default function HomePage() {
+  const featured = sneakers.filter((item) => item.featured).slice(0, 3);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <section className="hero">
+        <div className="hero__media">
+          <Image
+            src={heroImage}
+            alt="Pair of sneakers resting on a textured concrete floor"
+            fill
+            priority
+            sizes="100vw"
+          />
+          <div className="hero__veil" />
+        </div>
+        <div className="hero__content">
+          <h1 className="hero__brand">{shop.name}</h1>
+          <p className="hero__headline">Drops worth the walk up Broadway</p>
+          <p className="hero__support">
+            A neighborhood sneaker boutique for Edgewater — limited releases,
+            clean classics, and sizes held at the counter.
+          </p>
+          <div className="hero__actions">
+            <Link className="btn btn-volt" href="/drops">
+              Shop this week’s drops
+            </Link>
+            <Link className="btn btn-ghost-light" href="/shop">
+              Browse the floor
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section reveal">
+        <div className="section-heading">
+          <h2>On the wall this week</h2>
+          <p>
+            Three pairs we’re rotating through the window — add a size and
+            request pickup from the cart.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="collection-grid">
+          {featured.map((sneaker) => (
+            <ProductCard key={sneaker.id} sneaker={sneaker} />
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="section">
+        <div className="split">
+          <div className="split__media">
+            <Image
+              src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1400&q=80"
+              alt="Sneaker wall display inside a boutique shop"
+              fill
+              sizes="(max-width: 900px) 100vw, 50vw"
+            />
+          </div>
+          <div className="split__copy">
+            <h2>Built like a real corner shop</h2>
+            <p>
+              Northshore keeps the inventory tight: weekly drops, tried-and-true
+              classics, and lifestyle pairs you can wear from the Red Line to the
+              lakefront.
+            </p>
+            <p>
+              Open {shop.hours[0].time} most days. Call ahead if you need a
+              specific size pulled before you arrive.
+            </p>
+            <p style={{ marginTop: "1.5rem" }}>
+              <Link className="btn btn-primary" href="/about">
+                Our story
+              </Link>
+            </p>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
